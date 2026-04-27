@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up — Pen Pal Relay{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Sign Up</h1>
+  <form method="post" class="form-grid">
+    <label>Display alias
+      <input type="text" name="alias" required />
+    </label>
+
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+
+    <label>Mailing address (never shared with other participants)
+      <textarea name="mailing_address" required></textarea>
+    </label>
+
+    <label>Letter format preference
+      <select name="letter_preference" required>
+        <option value="">Select one</option>
+        <option value="handwritten">Handwritten mail-in</option>
+        <option value="digital">Digital submission</option>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Preferred topics</legend>
+      <div class="checkboxes">
+        {% for topic in topics %}
+        <label><input type="checkbox" name="topics" value="{{ topic.slug }}" /> {{ topic.title }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <label class="inline"><input type="checkbox" name="is_18" /> I confirm I am 18 or older.</label>
+
+    <button class="btn" type="submit">Create Profile</button>
+  </form>
+</section>
+{% endblock %}

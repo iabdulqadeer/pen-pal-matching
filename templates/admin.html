@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard — Pen Pal Relay{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Admin Dashboard</h1>
+  <p>Manage participants, matches, and letters.</p>
+</section>
+
+<section class="card">
+  <h2>Participants</h2>
+  <table>
+    <tr><th>ID</th><th>Alias</th><th>Email</th><th>Preference</th><th>Status</th><th>Actions</th></tr>
+    {% for p in participants %}
+    <tr>
+      <td>{{ p.id }}</td><td>{{ p.alias }}</td><td>{{ p.email }}</td>
+      <td>{{ p.letter_preference }}</td><td>{{ p.status }}</td>
+      <td>
+        <form method="post" class="inline-form">
+          <input type="hidden" name="target_id" value="{{ p.id }}" />
+          <button name="action" value="flag_user">Flag</button>
+          <button name="action" value="remove_user">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card">
+  <h2>Matches</h2>
+  <table>
+    <tr><th>ID</th><th>Pair</th><th>Topic</th><th>Status</th><th>Update</th></tr>
+    {% for m in matches %}
+    <tr>
+      <td>{{ m.id }}</td>
+      <td>{{ m.alias_a }} ↔ {{ m.alias_b }}</td>
+      <td>{{ topics[m.topic_slug].title if m.topic_slug in topics else m.topic_slug }}</td>
+      <td>{{ m.status }}</td>
+      <td>
+        <form method="post" class="inline-form">
+          <input type="hidden" name="action" value="update_match" />
+          <input type="hidden" name="target_id" value="{{ m.id }}" />
+          <select name="status">
+            <option>matched</option>
+            <option>letter_received</option>
+            <option>letter_mailed</option>
+            <option>round_complete</option>
+          </select>
+          <button type="submit">Save</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card">
+  <h2>Letters</h2>
+  <table>
+    <tr><th>ID</th><th>Match</th><th>From</th><th>Preview</th><th>File</th><th>Submitted</th></tr>
+    {% for l in letters %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.match_id }}</td>
+      <td>{{ l.alias }}</td>
+      <td>{{ l.body_text[:80] if l.body_text else '—' }}</td>
+      <td>{{ l.file_name or '—' }}</td>
+      <td>{{ l.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}
