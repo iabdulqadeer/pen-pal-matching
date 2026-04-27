@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Topics — Pen Pal Relay{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Conversation Topics</h1>
+  <p>Choose one or more topics that feel right for your first exchange.</p>
+  <div class="grid">
+    {% for topic in topics %}
+    <article class="topic-card">
+      <h3>{{ topic.title }}</h3>
+      <p>{{ topic.description }}</p>
+      <ul>
+        {% for prompt in topic.prompts %}
+        <li>{{ prompt }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

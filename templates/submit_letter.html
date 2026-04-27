@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Submit Letter — Pen Pal Relay{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Digital Letter Submission</h1>
+  <p>Submit your letter to the admin relay queue.</p>
+  <form method="post" enctype="multipart/form-data" class="form-grid">
+    <label>Your signup email
+      <input type="email" name="email" required />
+    </label>
+    <label>Match ID
+      <input type="number" name="match_id" min="1" required />
+    </label>
+    <label>Typed letter
+      <textarea name="body_text" rows="8" placeholder="Write your letter here..."></textarea>
+    </label>
+    <label>Or upload scanned handwritten letter
+      <input type="file" name="scan" accept=".pdf,.jpg,.jpeg,.png" />
+    </label>
+    <button class="btn" type="submit">Submit Letter</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Recent Matches</h2>
+  <table>
+    <tr><th>ID</th><th>Participants</th><th>Topic</th><th>Status</th></tr>
+    {% for match in recent_matches %}
+    <tr>
+      <td>{{ match.id }}</td>
+      <td>{{ match.alias_a }} ↔ {{ match.alias_b }}</td>
+      <td>{{ match.topic_slug }}</td>
+      <td>{{ match.status }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Pen Pal Relay — Anonymous LGBTQ Letter Exchange{% endblock %}
+{% block content %}
+<section class="hero card">
+  <h1>Anonymous, topic-based pen pals for the LGBTQ community.</h1>
+  <p class="subtitle">A warm, safe place to exchange meaningful letters through a blind relay process.</p>
+  <a class="btn" href="{{ url_for('signup') }}">Join the Program</a>
+</section>
+
+<section class="card">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><strong>1</strong><p>Sign up with your alias, secure mailing details, and topic preferences.</p></div>
+    <div><strong>2</strong><p>We match you with someone who selected the same topic.</p></div>
+    <div><strong>3</strong><p>You submit letters to us. We relay mail while keeping addresses private.</p></div>
+  </div>
+</section>
+{% endblock %}
